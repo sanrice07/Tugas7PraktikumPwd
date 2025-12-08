@@ -13,5 +13,10 @@ class Database {
             die("Koneksi gagal: " . $this->conn->connect_error);
         }
     }
+
+    public function truncateTable($tableName) {
+        $sql = "TRUNCATE TABLE $tableName";
+        return $this->conn->query($sql);
+    }
 }
 ?>

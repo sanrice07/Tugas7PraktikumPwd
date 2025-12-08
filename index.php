@@ -61,9 +61,9 @@ $data = $transaksi->getAll();
         <th>Tanggal Sewa</th>
         <th>Tanggal Kembali</th>
         <th>Total Bayar</th>
+        <th>Edit</th>
     </tr>
-
-    <?php while($row = $data->fetch_assoc()) { ?>
+<?php while($row = $data->fetch_assoc()) { ?>
     <tr>
         <td><?= $row['id_transaksi'] ?></td>
         <td><?= $row['nama'] ?></td>
@@ -71,10 +71,36 @@ $data = $transaksi->getAll();
         <td><?= $row['tgl_sewa'] ?></td>
         <td><?= $row['tgl_kembali'] ?></td>
         <td>Rp <?= number_format($row['total_bayar'], 0, ',', '.') ?></td>
-    </tr>
-    <?php } ?>
+<td>
+    <a href="ubah.php?id=<?= $row['id_transaksi'] ?>" 
+       style="padding:5px 10px; background:#0066ff; color:white; border-radius:5px; text-decoration:none;">Ubah</a>
 
+   <a href="hapus.php?id=<?= $row['id_transaksi'] ?>" 
+   onclick="return confirm('Yakin ingin menghapus data ini?')" 
+   style="padding:5px 10px; background:red; color:white; border-radius:5px; text-decoration:none;">
+   Hapus
+</a>
+
+    <?php } ?>
 </table>
+
+<!-- Tombol tambah -->
+<div style="width:100%; text-align:center; margin-top:20px;">
+    <a href="tambah.php" 
+       style="
+            padding:10px 20px;
+            background:#0066ff;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+            font-size:16px;
+            display:inline-block;
+        ">
+        + Tambah Data
+    </a>
+</div>
+
+
 
 </body>
 </html>
